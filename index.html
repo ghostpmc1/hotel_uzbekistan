@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">Hotel Uzbekistan - Graduation Project</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container main-header__nav">
+            <div class="main-header__logo">Uzbekistan</div>
+            <nav class="main-header__navigation">
+                <ul class="navigation-list">
+                    <li class="navigation-list__item"><a href="#home" class="navigation-list__link" data-i18n="nav_home">Главная</a></li>
+                    <li class="navigation-list__item"><a href="#features" class="navigation-list__link" data-i18n="nav_features">Преимущества</a></li>
+                    <li class="navigation-list__item"><a href="#rooms" class="navigation-list__link" data-i18n="nav_rooms">Номера</a></li>
+                    <li class="navigation-list__item"><a href="#testimonials" class="navigation-list__link" data-i18n="nav_testimonials">Отзывы</a></li>
+                    <li class="navigation-list__item mobile-only"><a href="#" id="mobile-login-link" class="navigation-list__link" onclick="authManager.openModal()" data-i18n="nav_login">Личный кабинет</a></li>
+
+                </ul>
+            </nav>
+            <div class="main-header__actions" style="display: flex; align-items: center; gap: 10px;">
+                <select id="language-select" onchange="languageManager.changeLanguage(this.value)" style="padding: 5px; border-radius: 4px; background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); cursor: pointer; outline: none; margin-right: 5px;">
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                    <option value="uz">UZ</option>
+                </select>
+                <button id="theme-toggle-btn" class="theme-toggle" onclick="themeManager.toggle()" title="Переключить тему" style="margin-right: 0;">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="header-login-btn" class="btn btn--primary desktop-only" onclick="authManager.openModal()" data-i18n="nav_login">Личный кабинет</button>
+                <button id="header-logout-btn" class="btn btn--primary desktop-only" onclick="logout()" style="display: none; background-color: #ff7675;" data-i18n="nav_logout">Выйти</button>
+                <button id="mobile-menu-btn" class="mobile-nav-toggle" onclick="menuManager.toggle()" title="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="container">
+                <h1 class="hero-section__title" data-i18n="hero_title">Откройте новый уровень комфорта</h1>
+                <p class="hero-section__subtitle" data-i18n="hero_subtitle">Лучший отель города с многолетней историей и современным сервисом.</p>
+                <a href="#rooms" class="btn btn--primary" data-i18n="hero_btn">Забронировать номер</a>
+            </div>
+        </section>
+
+        <section id="features" class="section-padding">
+            <div class="container">
+                <h2 class="section-title" data-i18n="features_title">Почему выбирают нас</h2>
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <i class="fas fa-swimming-pool feature-card__icon"></i>
+                        <h3 class="feature-card__title" data-i18n="feat_pool">Бассейн</h3>
+                        <p class="feature-card__text" data-i18n="feat_pool_desc">Круглогодичный доступ к открытому бассейну с подогревом.</p>
+                    </article>
+                    <article class="feature-card">
+                        <i class="fas fa-utensils feature-card__icon"></i>
+                        <h3 class="feature-card__title" data-i18n="feat_restaurant">Ресторан</h3>
+                        <p class="feature-card__text" data-i18n="feat_restaurant_desc">Авторская кухня от лучших шеф-поваров региона.</p>
+                    </article>
+                    <article class="feature-card">
+                        <i class="fas fa-spa feature-card__icon"></i>
+                        <h3 class="feature-card__title" data-i18n="feat_spa">SPA-центр</h3>
+                        <p class="feature-card__text" data-i18n="feat_spa_desc">Расслабляющие процедуры и профессиональный уход.</p>
+                    </article>
+                    <article class="feature-card">
+                        <i class="fas fa-wifi feature-card__icon"></i>
+                        <h3 class="feature-card__title" data-i18n="feat_wifi">Бесплатный Wi-Fi</h3>
+                        <p class="feature-card__text" data-i18n="feat_wifi_desc">Высокоскоростной интернет на всей территории отеля.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="rooms" class="section-padding">
+            <div class="container">
+                <h2 class="section-title" data-i18n="rooms_title">Наши лучшие номера</h2>
+                <div class="rooms-grid" id="rooms-list-container">
+                    <article class="room-card" data-room-type="Economy">
+                        <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80" alt="Economy Room" class="room-card__image">
+                        <div class="room-card__content">
+                            <h3 class="room-card__title" data-i18n="room_eco_title">Номер Эконом</h3>
+                            <p class="room-card__description" data-i18n="room_eco_desc">Комфортный вариант для краткосрочного пребывания с базовым набором услуг.</p>
+                            <div class="room-card__price" data-i18n="room_eco_price">$100 / ночь</div>
+                            <button class="btn btn--primary" onclick="bookingManager.goToPayment('Эконом')" data-i18n="room_btn">Забронировать</button>
+                        </div>
+                    </article>
+
+                    <article class="room-card" data-room-type="Classic">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Classic Room" class="room-card__image">
+                        <div class="room-card__content">
+                            <h3 class="room-card__title" data-i18n="room_classic_title">Номер Классик</h3>
+                            <p class="room-card__description" data-i18n="room_classic_desc">Просторный номер с современным интерьером и панорамным окном.</p>
+                            <div class="room-card__price" data-i18n="room_classic_price">$150 / ночь</div>
+                            <button class="btn btn--primary" onclick="bookingManager.goToPayment('Классик')" data-i18n="room_btn">Забронировать</button>
+                        </div>
+                    </article>
+
+                    <article class="room-card" data-room-type="Business">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Business Room" class="room-card__image">
+                        <div class="room-card__content">
+                            <h3 class="room-card__title" data-i18n="room_bus_title">Бизнес-класс</h3>
+                            <p class="room-card__description" data-i18n="room_bus_desc">Идеально для работы и отдыха: оборудованное рабочее место и быстрый Wi-Fi.</p>
+                            <div class="room-card__price" data-i18n="room_bus_price">$200 / ночь</div>
+                            <button class="btn btn--primary" onclick="bookingManager.goToPayment('Бизнес')" data-i18n="room_btn">Забронировать</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section-padding testimonials-section">
+            <div class="container">
+                <h2 class="section-title" data-i18n="test_title">Что говорят наши гости</h2>
+                <div id="dynamic-reviews-container" class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__rating">
+                            <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                            <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                            <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                            <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                            <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                        </div>
+                        <p class="testimonial-card__text">"Прекрасный отель! Сервис на высшем уровне, обязательно вернусь сюда снова."</p>
+                        <div class="testimonial-card__author">- Александр В.</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-card__rating">
+                            <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                            <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                            <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                            <i class="fas fa-star" style="color: var(--primary-color);"></i>
+                            <i class="far fa-star" style="color: var(--primary-color);"></i>
+                        </div>
+                        <p class="testimonial-card__text">"Удобное расположение и вкусные завтраки. Номер был чистым и уютным."</p>
+                        <div class="testimonial-card__author">- Елена П.</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <button class="btn btn--primary" onclick="reviewManager.openModal()" data-i18n="test_btn">Оставить отзыв</button>
+                </div>
+            </div>
+        </section>
+
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-grid__col">
+                    <h4 class="footer-title">Uzbekistan</h4>
+                    <p class="footer-text" data-i18n="footer_desc">Мы стремимся предоставлять лучший сервис для наших гостей с 1974 года.</p>
+                </div>
+                <div class="footer-grid__col">
+                    <h4 class="footer-title" data-i18n="footer_nav">Навигация</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="#home" style="color: white; opacity: 0.8; text-decoration: none;" data-i18n="nav_home">Главная</a></li>
+                        <li><a href="#rooms" style="color: white; opacity: 0.8; text-decoration: none;" data-i18n="nav_rooms">Номера</a></li>
+                    </ul>
+                </div>
+                <div class="footer-grid__col">
+                    <h4 class="footer-title" data-i18n="footer_contacts">Контакты</h4>
+                    <p class="footer-text" data-i18n="footer_address">Ул. Амира Темура, 45</p>
+                    <p class="footer-text" data-i18n="footer_phone">Тел: +998 71 123-45-67</p>
+                </div>
+                <div class="footer-grid__col">
+                    <h4 class="footer-title" data-i18n="footer_social">Соцсети</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-links__link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-links__link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-links__link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-links__link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-links__link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 20px;">
+                <p class="footer-text">&copy; 2026 Hotel Uzbekistan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="authManager.closeModal()">&times;</span>
+            <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 20px;" data-i18n="auth_title">Авторизация</h3>
+            <form id="auth-form" onsubmit="authManager.handleSubmit(event)">
+                <div class="form-group">
+                    <label for="login-username" data-i18n="auth_login_label">Логин</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password" data-i18n="auth_pass_label">Пароль</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn--primary" style="width: 100%;" data-i18n="auth_btn">Войти</button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <div id="review-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="reviewManager.closeModal()">&times;</span>
+            <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 20px;" data-i18n="review_title">Оставить отзыв</h3>
+            <form id="review-form" onsubmit="reviewManager.handleSubmit(event)">
+                <div class="form-group">
+                    <label for="review-author" data-i18n="review_name">Ваше имя</label>
+                    <input type="text" id="review-author" required>
+                </div>
+                <div class="form-group">
+                    <label for="review-message" data-i18n="review_text">Текст отзыва</label>
+                    <textarea id="review-message" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="review-rating" data-i18n="review_rating">Оценка (1-5)</label>
+                    <input type="number" id="review-rating" min="1" max="5" value="5" required>
+                </div>
+                <button type="submit" class="btn btn--primary" style="width: 100%;" data-i18n="review_send">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
